@@ -8,14 +8,8 @@ export default defineConfig({
     port: 8080,
     host: true,
   },
-  optimizeDeps: {
-    include: ['react-github-calendar'],
-  },
   build: {
     outDir: 'build',
-    commonjsOptions: {
-      include: [/react-github-calendar/],
-    },
     chunkSizeWarningLimit: 1024,
   },
 })
