@@ -27,7 +27,7 @@
     "prepare": "husky",
     "prepublishOnly": "pnpm check && pnpm build",
     "typecheck": "tsc -p tsconfig.json && tsc -p example/tsconfig.json",
-    "typegen": "dts-bundle-generator src/index.tsx -o build/index.d.ts --no-check --no-banner"
+    "typegen": "dts-bundle-generator src/index.tsx -o build/index.d.ts --export-referenced-types --no-check --no-banner"
   },
   "dependencies": {
     "react-activity-calendar": "^3.2.5"
@@ -43,7 +43,7 @@
     "@tsconfig/bases": "^1.0.31",
     "@types/react": "^19.3.3",
     "concurrently": "^10.1.0",
-    "dts-bundle-generator": "^9.5.1",
+    "dts-bundle-generator": "^10.0.0",
     "gh-pages": "^6.3.0",
     "husky": "^9.1.7",
     "oxlint": "^1.97.0",
