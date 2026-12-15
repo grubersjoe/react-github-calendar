@@ -7,23 +7,23 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "react-error-boundary": "^6.1.0",
+    "react-error-boundary": "^6.1.7",
     "react-github-btn": "^1.4.0",
     "react-github-calendar": "link:..",
-    "react-router": "^8.0.1",
-    "react-syntax-highlighter": "^16.1.0",
+    "react-router": "^8.5.4",
+    "react-syntax-highlighter": "^16.1.2",
     "showdown": "^2.1.0"
   },
   "devDependencies": {
-    "@types/react": "^19.2.9",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.2",
     "@types/react-syntax-highlighter": "^15.5.13",
     "@types/showdown": "^2.0.6",
-    "@vitejs/plugin-react": "^6.0.2",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5",
-    "sass": "^1.99.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.109.0",
     "typescript": "^6.0.2",
-    "vite": "^8.0.13"
+    "vite": "^8.4.2"
   }
 }

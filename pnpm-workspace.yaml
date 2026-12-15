@@ -3,3 +3,5 @@ packages:
 allowBuilds:
   '@parcel/watcher': true
 minimumReleaseAge: 4320 # 3 days
+minimumReleaseAgeExclude:
+  - react-activity-calendar

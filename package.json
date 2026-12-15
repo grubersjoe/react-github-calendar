@@ -1,6 +1,6 @@
 {
   "name": "react-github-calendar",
-  "version": "5.0.9",
+  "version": "5.0.10",
   "description": " React component to display your GitHub contributions calendar",
   "author": "Jonathan Gruber <gruberjonathan@gmail.com>",
   "license": "MIT",
@@ -30,34 +30,34 @@
     "typegen": "dts-bundle-generator src/index.tsx -o build/index.d.ts --no-check --no-banner"
   },
   "dependencies": {
-    "react-activity-calendar": "^3.1.2"
+    "react-activity-calendar": "^3.2.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.6",
-    "@babel/preset-env": "^7.29.2",
-    "@babel/preset-react": "^7.27.1",
-    "@babel/preset-typescript": "^7.27.1",
+    "@babel/core": "^7.29.19",
+    "@babel/preset-env": "^7.29.17",
+    "@babel/preset-react": "^7.29.17",
+    "@babel/preset-typescript": "^7.29.17",
     "@eslint/js": "^10.0.1",
     "@ianvs/prettier-plugin-sort-imports": "^4.3.1",
-    "@rollup/plugin-babel": "^7.0.0",
-    "@rollup/plugin-node-resolve": "^16.0.3",
-    "@tsconfig/bases": "^1.0.24",
-    "@types/react": "^19.2.9",
-    "concurrently": "^10.0.3",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@tsconfig/bases": "^1.0.31",
+    "@types/react": "^19.3.3",
+    "concurrently": "^10.1.0",
     "dts-bundle-generator": "^9.5.1",
-    "eslint": "^10.4.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-react": "^7.37.3",
     "eslint-plugin-react-hooks": "^7.0.0",
     "gh-pages": "^6.3.0",
-    "globals": "^17.5.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "prettier": "^3.8.2",
-    "react": "^19.2.5",
-    "rollup": "^4.60.4",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "rollup": "^4.70.2",
     "rollup-plugin-copy": "^3.5.0",
     "rollup-plugin-filesize": "^10.0.0",
     "typescript": "^6.0.2",
-    "typescript-eslint": "^8.59.4"
+    "typescript-eslint": "^8.75.0"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"
