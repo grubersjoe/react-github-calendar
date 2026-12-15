@@ -1,0 +1,50 @@
+name: Release
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # manually
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # required for trusted publishing
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install tools (mise)
+        uses: jdx/mise-action@v5
+        with:
+          cache: false
+
+      - name: Check if version is already published
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          published=$(npm view "react-github-calendar@$version" version --silent 2>/dev/null || true)
+          if [ "$published" = "$version" ]; then
+            echo "react-github-calendar@$version is already published, skipping release."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Publishing react-github-calendar@$version."
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.version.outputs.publish == 'true'
+        run: pnpm install -r --ignore-scripts
+
+      - name: Generate TypeScript types
+        if: steps.version.outputs.publish == 'true'
+        run: pnpm postbuild
+
+      - name: Stage release on npm
+        if: steps.version.outputs.publish == 'true'
+        run: npm stage publish
