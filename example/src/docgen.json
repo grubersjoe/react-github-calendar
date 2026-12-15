@@ -39,9 +39,9 @@
             }
           }
         ],
-        "raw": "Array<Activity>"
+        "raw": "Activity[]"
       },
-      "description": "List of calendar entries. Each Activity object requires an ISO 8601 date\nstring in the `yyyy-MM-dd` format, a `count` property indicating the amount\nof tracked data, and a `level` property in the range `[minLevel, maxLevel]`\nrepresenting activity intensity. By default, `minLevel` is 0 and `maxLevel`\nis 4, resulting in five activity levels.\n\nDates without corresponding entries are assumed to have no activity. This\nallows you to set arbitrary start and end dates for the calendar by passing\nempty entries as the first and last items.\n\n@example\n{\n  date: \"2021-02-20\",\n  count: 16,\n  level: 3\n}"
+      "description": "List of calendar entries. Each Activity object requires an ISO 8601 date\nstring in the `yyyy-MM-dd` format, a `count` property indicating the amount\nof tracked data, and a `level` property in the range `[minLevel, maxLevel]`\nrepresenting activity intensity. By default, `minLevel` is 0 and `maxLevel`\nis 4, resulting in five activity levels.\n\nDates without corresponding entries have count 0 and use the activity\nlevel closest to zero within [minLevel, maxLevel].\nThis allows you to set arbitrary start and end dates for the calendar by\npassing empty entries as the first and last items.\n\n@example\n{\n  date: \"2021-02-20\",\n  count: 16,\n  level: 3\n}"
     },
     "blockMargin": {
       "required": false,
@@ -120,7 +120,7 @@
           {
             "name": "signature",
             "type": "object",
-            "raw": "{\n  months: Array<string>\n  weekdays: Array<string>\n  totalCount: string\n  legend: Partial<{\n    less: string\n    more: string\n  }>\n}",
+            "raw": "{\n  months: string[]\n  weekdays: string[]\n  totalCount: string\n  legend: Partial<{\n    less: string\n    more: string\n  }>\n}",
             "signature": {
               "properties": [
                 {
@@ -132,7 +132,7 @@
                         "name": "string"
                       }
                     ],
-                    "raw": "Array<string>",
+                    "raw": "string[]",
                     "required": true
                   }
                 },
@@ -145,7 +145,7 @@
                         "name": "string"
                       }
                     ],
-                    "raw": "Array<string>",
+                    "raw": "string[]",
                     "required": true
                   }
                 },
@@ -193,7 +193,7 @@
             }
           }
         ],
-        "raw": "Partial<{\n  months: Array<string>\n  weekdays: Array<string>\n  totalCount: string\n  legend: Partial<{\n    less: string\n    more: string\n  }>\n}>"
+        "raw": "Partial<{\n  months: string[]\n  weekdays: string[]\n  totalCount: string\n  legend: Partial<{\n    less: string\n    more: string\n  }>\n}>"
       },
       "description": "Localization strings for all calendar labels.\n`totalCount` supports the placeholders `{{count}}` and `{{year}}`."
     },
@@ -435,7 +435,7 @@
       "required": false,
       "tsType": {
         "name": "union",
-        "raw": "boolean | Array<DayName>",
+        "raw": "boolean | DayName[]",
         "elements": [
           {
             "name": "boolean"
@@ -478,7 +478,7 @@
                 ]
               }
             ],
-            "raw": "Array<DayName>"
+            "raw": "DayName[]"
           }
         ]
       },
@@ -493,22 +493,18 @@
       "tsType": {
         "name": "CSSProperties"
       },
-      "description": "Style object to pass to the component container.",
-      "defaultValue": {
-        "value": "{}",
-        "computed": false
-      }
+      "description": "Style object to pass to the component container."
     },
     "theme": {
       "required": false,
       "tsType": {
         "name": "union",
-        "raw": "| {\n    light: Array<Color>\n    dark?: Array<Color>\n  }\n| {\n    light?: Array<Color>\n    dark: Array<Color>\n  }",
+        "raw": "| {\n    light: Color[]\n    dark?: Color[]\n  }\n| {\n    light?: Color[]\n    dark: Color[]\n  }",
         "elements": [
           {
             "name": "signature",
             "type": "object",
-            "raw": "{\n  light: Array<Color>\n  dark?: Array<Color>\n}",
+            "raw": "{\n  light: Color[]\n  dark?: Color[]\n}",
             "signature": {
               "properties": [
                 {
@@ -520,7 +516,7 @@
                         "name": "string"
                       }
                     ],
-                    "raw": "Array<Color>",
+                    "raw": "Color[]",
                     "required": true
                   }
                 },
@@ -533,7 +529,7 @@
                         "name": "string"
                       }
                     ],
-                    "raw": "Array<Color>",
+                    "raw": "Color[]",
                     "required": false
                   }
                 }
@@ -543,7 +539,7 @@
           {
             "name": "signature",
             "type": "object",
-            "raw": "{\n  light?: Array<Color>\n  dark: Array<Color>\n}",
+            "raw": "{\n  light?: Color[]\n  dark: Color[]\n}",
             "signature": {
               "properties": [
                 {
@@ -555,7 +551,7 @@
                         "name": "string"
                       }
                     ],
-                    "raw": "Array<Color>",
+                    "raw": "Color[]",
                     "required": false
                   }
                 },
@@ -568,7 +564,7 @@
                         "name": "string"
                       }
                     ],
-                    "raw": "Array<Color>",
+                    "raw": "Color[]",
                     "required": true
                   }
                 }
@@ -789,11 +785,7 @@
           ]
         }
       },
-      "description": "Tooltips to display when hovering over activity blocks or the color legend\nbelow the calendar.\n\n@see [Documentation](https://grubersjoe.github.io/react-activity-calendar/?path=/story/react-activity-calendar--tooltips)",
-      "defaultValue": {
-        "value": "{}",
-        "computed": false
-      }
+      "description": "Tooltips to display when hovering over activity blocks or the color legend\nbelow the calendar.\n\n@see [Documentation](https://grubersjoe.github.io/react-activity-calendar/?path=/story/react-activity-calendar--tooltips)"
     },
     "weekStart": {
       "required": false,
