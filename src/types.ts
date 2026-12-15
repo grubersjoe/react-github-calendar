@@ -11,7 +11,7 @@ export type ApiResponse = {
     [year: number]: number
     [year: string]: number // 'lastYear;
   }
-  contributions: Array<Activity>
+  contributions: Activity[]
 }
 
 export type ApiErrorResponse = {

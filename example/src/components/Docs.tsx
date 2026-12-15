@@ -28,7 +28,7 @@ type DocgenProp = {
   description: string
 }
 
-const propsList: Array<[string, DocgenProp]> = [
+const propsList: [string, DocgenProp][] = [
   [
     'username',
     {

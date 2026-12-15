@@ -4,10 +4,10 @@ import { createHashRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import Docs from './components/Docs'
 
-const container = document.getElementById('root')
+const container = document.querySelector('#root')
 
 if (!container) {
-  throw Error('#root not found')
+  throw new Error('#root not found')
 }
 
 const root = createRoot(container)

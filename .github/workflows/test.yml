@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7.0.0
         with:
-          node-version: node
+          node-version: 'lts/*'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -38,5 +38,5 @@ jobs:
       - name: Run type checks (TypeScript)
         run: pnpm typecheck
 
-      - name: Run linter (ESLint)
+      - name: Run linter (Oxlint)
         run: pnpm lint

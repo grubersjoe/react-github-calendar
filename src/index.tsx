@@ -9,9 +9,14 @@ export type Props = {
   username: string
   errorMessage?: string
   throwOnError?: boolean
-  transformData?: (data: Array<Activity>) => Array<Activity>
+  transformData?: (data: Activity[]) => Activity[]
   year?: Year
 } & Omit<ActivityCalendarProps, 'data'>
+
+type FetchResult = {
+  username: string
+  year: Year
+} & ({ data: ApiResponse } | { error: Error })
 
 async function fetchGitHubData(
   username: string,
@@ -27,7 +32,7 @@ async function fetchGitHubData(
   const data = (await response.json()) as ApiResponse | ApiErrorResponse
 
   if (!response.ok) {
-    throw Error(
+    throw new Error(
       `Fetching GitHub contribution data for "${username}" failed: ${(data as ApiErrorResponse).error}`,
     )
   }
@@ -48,25 +53,17 @@ export const GitHubCalendar = forwardRef<HTMLElement, Props>(
     },
     ref,
   ) => {
-    const [data, setData] = useState<ApiResponse | null>(null)
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState<Error | null>(null)
+    const [fetchResult, setFetchResult] = useState<FetchResult | null>(null)
 
     useEffect(() => {
-      setLoading(true)
-      setError(null)
-
       const controller = new AbortController()
       fetchGitHubData(username, year, controller.signal)
-        .then(setData)
-        .catch((err: unknown) => {
-          if (err instanceof Error && err.name !== 'AbortError') {
-            setError(err)
-          }
+        .then(data => {
+          setFetchResult({ username, year, data })
         })
-        .finally(() => {
-          if (!controller.signal.aborted) {
-            setLoading(false)
+        .catch((error: unknown) => {
+          if (error instanceof Error && error.name !== 'AbortError') {
+            setFetchResult({ username, year, error })
           }
         })
 
@@ -75,20 +72,20 @@ export const GitHubCalendar = forwardRef<HTMLElement, Props>(
       }
     }, [username, year])
 
-    // React error boundaries can't handle asynchronous code, so rethrow.
-    if (error) {
+    const isLoading = fetchResult?.username !== username || fetchResult.year !== year
+
+    if (isLoading) {
+      return <ActivityCalendar {...props} data={[]} loading />
+    }
+
+    if ('error' in fetchResult) {
       if (throwOnError) {
-        throw error
+        // Error boundaries don't catch errors from promises in effects, so rethrow during render
+        throw fetchResult.error
       } else {
         return <div>{errorMessage}</div>
       }
     }
-
-    if (loading || !data) {
-      return <ActivityCalendar {...props} data={[]} loading />
-    }
-
-    const theme = props.theme ?? gitHubTheme
 
     const defaultLabels = {
       totalCount: `{{count}} contributions in ${year === 'last' ? 'the last year' : '{{year}}'}`,
@@ -96,12 +93,11 @@ export const GitHubCalendar = forwardRef<HTMLElement, Props>(
 
     return (
       <ActivityCalendar
-        data={transformData(data.contributions, transformFn)}
-        labels={Object.assign({}, defaultLabels, labels)}
+        data={transformData(fetchResult.data.contributions, transformFn)}
+        labels={{ ...defaultLabels, ...labels }}
         ref={ref}
         {...props}
-        theme={theme}
-        loading={Boolean(props.loading) || loading}
+        theme={props.theme ?? gitHubTheme}
         maxLevel={4}
       />
     )
