@@ -5,3 +5,5 @@ allowBuilds:
 minimumReleaseAge: 4320 # 3 days
 minimumReleaseAgeExclude:
   - react-activity-calendar
+overrides:
+  '@rollup/plugin-babel>@babel/core:peer': '^8.0.0' # Babel 8 not supported yet

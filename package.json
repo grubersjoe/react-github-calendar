@@ -33,10 +33,10 @@
     "react-activity-calendar": "^3.2.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.19",
-    "@babel/preset-env": "^7.29.17",
-    "@babel/preset-react": "^7.29.17",
-    "@babel/preset-typescript": "^7.29.17",
+    "@babel/core": "^8.1.7",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.5",
     "@eslint/js": "^10.0.1",
     "@ianvs/prettier-plugin-sort-imports": "^4.3.1",
     "@rollup/plugin-babel": "^7.2.1",
