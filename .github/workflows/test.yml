@@ -14,17 +14,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6.1.0
-        with:
-          version: 12
-          run_install: false
+      - name: Install tools (mise)
+        uses: jdx/mise-action@v5
 
-      - name: Set up Node
-        uses: actions/setup-node@v7.0.0
+      - name: Get pnpm store directory
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+
+      - name: Set up pnpm cache
+        uses: actions/cache@v6.1.0
         with:
-          node-version: 'lts/*'
-          cache: 'pnpm'
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
         run: pnpm install -r --ignore-scripts
